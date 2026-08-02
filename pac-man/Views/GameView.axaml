@@ -1,0 +1,155 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="capstone_Progra.Views.GameView">
+
+    <Grid>
+
+        <!-- Fondo -->
+        <Image Source="avares://capstone-Progra/Assets/image/fondo-export.png"
+               Stretch="Fill"/>
+
+        <Grid RowDefinitions="130,*,120">
+
+            <!-- Barra superior -->
+            <Border Grid.Row="0"
+                    Margin="25,30,25,10"
+                    Padding="15,10"
+                    Background="#FFEAF2"
+                    CornerRadius="18"
+                    BorderBrush="#F4B8CD"
+                    BorderThickness="2">
+
+                <Grid ColumnDefinitions="*,Auto,*,Auto,*">
+
+                    <!-- PUNTOS -->
+                    <StackPanel Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock Text="PUNTOS"
+                                   FontFamily="Comic Sans MS"
+                                   Foreground="#D85D83"
+                                   FontWeight="Bold"
+                                   FontSize="15"
+                                   HorizontalAlignment="Center"/>
+
+                        <Grid Width="130" Height="42" HorizontalAlignment="Center">
+                            <Rectangle Stroke="#F4B8CD"
+                                       StrokeThickness="2"
+                                       StrokeDashArray="4,3"
+                                       RadiusX="10"
+                                       RadiusY="10"
+                                       Fill="#FFF7FA"/>
+                            <TextBlock Text="0"
+                                       FontFamily="Comic Sans MS"
+                                       Foreground="#D85D83"
+                                       FontWeight="Bold"
+                                       FontSize="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- DIVISOR 1 -->
+                    <Rectangle Grid.Column="1"
+                               Width="1.5"
+                               Height="55"
+                               Stroke="#F4B8CD"
+                               StrokeThickness="1.5"
+                               StrokeDashArray="4,3"
+                               VerticalAlignment="Center"
+                               Margin="5,0"/>
+
+                    <!-- VIDAS -->
+                    <StackPanel Grid.Column="2"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock Text="VIDAS"
+                                   FontFamily="Comic Sans MS"
+                                   Foreground="#D85D83"
+                                   FontWeight="Bold"
+                                   FontSize="15"
+                                   HorizontalAlignment="Center"/>
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6"
+                                    HorizontalAlignment="Center"
+                                    Height="42"
+                                    VerticalAlignment="Center">
+                            <Image Source="avares://capstone-Progra/Assets/image/melody-icono.png"
+                                   Width="36" Height="36"/>
+                            <Image Source="avares://capstone-Progra/Assets/image/melody-icono.png"
+                                   Width="36" Height="36"/>
+                            <Image Source="avares://capstone-Progra/Assets/image/melody-icono.png"
+                                   Width="36" Height="36"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- DIVISOR 2 -->
+                    <Rectangle Grid.Column="3"
+                               Width="1.5"
+                               Height="55"
+                               Stroke="#F4B8CD"
+                               StrokeThickness="1.5"
+                               StrokeDashArray="4,3"
+                               VerticalAlignment="Center"
+                               Margin="5,0"/>
+
+                    <!-- NIVEL -->
+                    <StackPanel Grid.Column="4"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock Text="NIVEL"
+                                   FontFamily="Comic Sans MS"
+                                   Foreground="#D85D83"
+                                   FontWeight="Bold"
+                                   FontSize="15"
+                                   HorizontalAlignment="Center"/>
+
+                        <Grid Width="130" Height="42" HorizontalAlignment="Center">
+                            <Rectangle Stroke="#F4B8CD"
+                                       StrokeThickness="2"
+                                       StrokeDashArray="4,3"
+                                       RadiusX="10"
+                                       RadiusY="10"
+                                       Fill="#FFF7FA"/>
+                            <TextBlock Text="1"
+                                       FontFamily="Comic Sans MS"
+                                       Foreground="#D85D83"
+                                       FontWeight="Bold"
+                                       FontSize="22"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
+
+            <!-- Aquí va el laberinto -->
+            <Canvas Grid.Row="1"
+                    x:Name="GameCanvas"
+                    Width="600"
+                    Height="600"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="#221414"/>
+
+            <!-- Decoración inferior -->
+            <Grid Grid.Row="2">
+
+                <Image Source="avares://capstone-Progra/Assets/image/myMelody.gif"
+                        Width="120"
+                        HorizontalAlignment="Left"
+                        Margin="20"/>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,58 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            x:Class="capstone_Progra.Views.RecordView">
+    <Grid>
+        <Image Source="avares://capstone-Progra/Assets/image/fondo-export.png"
+                Stretch="Fill"/>
+
+        <Canvas>
+
+            <TextBlock Text="¡RECORD!"
+                        FontSize="40"
+                        FontWeight="Bold"
+                        Canvas.Left="65"
+                        Canvas.Top="120"/>
+
+            <Image Source="avares://capstone-Progra/Assets/image/my-melody-sanrio.gif"
+                    Width="240"
+                    Canvas.Left="105"
+                    Canvas.Top="180"/>
+
+            <TextBlock Text="PUNTUACIÓN MÁS ALTA"
+                        FontSize="22"
+                        Canvas.Left="105"
+                        Canvas.Top="470"/>
+
+            <TextBlock Text="3250"
+                        FontSize="42"
+                        FontWeight="Bold"
+                        Canvas.Left="170"
+                        Canvas.Top="510"/>
+
+            <!-- Botón Menú -->
+            <Button Width="210"
+                    Height="45"
+                    Canvas.Left="220"
+                    Canvas.Top="610"
+                    Background="Transparent"
+                    BorderThickness="0">
+
+                <Grid>
+
+                    <Image Source="avares://capstone-Progra/Assets/image/boton1.png"/>
+
+                    <TextBlock Text="MENÚ PRINCIPAL"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="22"
+                                FontWeight="Bold"
+                                Foreground="White"/>
+
+                </Grid>
+
+            </Button>
+
+        </Canvas>
+    </Grid>
+</UserControl>
