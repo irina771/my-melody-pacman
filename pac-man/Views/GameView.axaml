@@ -40,7 +40,8 @@
                                        RadiusX="10"
                                        RadiusY="10"
                                        Fill="#FFF7FA"/>
-                            <TextBlock Text="0"
+                            <TextBlock x:Name="ScoreTextBlock"
+                                       Text="0"
                                        FontFamily="Comic Sans MS"
                                        Foreground="#D85D83"
                                        FontWeight="Bold"
@@ -115,7 +116,8 @@
                                        RadiusX="10"
                                        RadiusY="10"
                                        Fill="#FFF7FA"/>
-                            <TextBlock Text="1"
+                            <TextBlock x:Name="LevelTextBlock"
+                                       Text="1"
                                        FontFamily="Comic Sans MS"
                                        Foreground="#D85D83"
                                        FontWeight="Bold"
@@ -130,13 +132,19 @@
             </Border>
 
             <!-- Aquí va el laberinto -->
-            <Canvas Grid.Row="1"
-                    x:Name="GameCanvas"
-                    Width="600"
-                    Height="600"
+            <Border Grid.Row="1"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    Background="#221414"/>
+                    CornerRadius="14"
+                    ClipToBounds="True"
+                    BorderBrush="#F4B8CD"
+                    BorderThickness="3">
+                <Canvas x:Name="GameCanvas"
+                        Width="560"
+                        Height="620"
+                        Background="#1E121E"
+                        Focusable="True"/>
+            </Border>
 
             <!-- Decoración inferior -->
             <Grid Grid.Row="2">
