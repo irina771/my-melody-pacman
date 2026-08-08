@@ -10,35 +10,41 @@
 
         <Canvas>
 
-            <TextBlock Text="¡FIN DEL JUEGO!"
+            <TextBlock Text="¡Has perdido!"
                         FontSize="40"
+                        Foreground="#a74b6eff"
                         FontWeight="Bold"
-                        Canvas.Left="65"
+                        Canvas.Left="80"
                         Canvas.Top="120"/>
 
             <Image Source="avares://capstone-Progra/Assets/image/my-melody-sanrio.gif"
-                    Width="240"
+                    Width="260"
                     Canvas.Left="105"
                     Canvas.Top="180"/>
 
             <TextBlock Text="PUNTUACIÓN FINAL"
                         FontSize="22"
-                        Canvas.Left="105"
+                        Foreground="#ff6392ff"
+                        Canvas.Left="120"
                         Canvas.Top="470"/>
 
-            <TextBlock Text="3250"
+            <TextBlock x:Name="FinalScoreTextBlock"
+                        Text="0"
                         FontSize="42"
+                        Foreground="#ff6392ff"
                         FontWeight="Bold"
-                        Canvas.Left="170"
+                        Canvas.Left="180"
                         Canvas.Top="510"/>
 
             <!-- Botón Jugar nuevamente -->
-            <Button Width="260"
-                    Height="60"
-                    Canvas.Left="95"
+            <Button Width="270"
+                    Height="65"
+                    Canvas.Left="90"
                     Canvas.Top="610"
                     Background="Transparent"
-                    BorderThickness="0">
+                    BorderThickness="0"
+                    Click="PlayAgain_Click"
+                    Cursor="Hand">
 
                 <Grid>
 
@@ -50,18 +56,19 @@
                                 FontSize="22"
                                 FontWeight="Bold"
                                 Foreground="White"/>
-
                 </Grid>
 
             </Button>
 
             <!-- Botón Menú -->
-            <Button Width="210"
+            <Button Width="230"
                     Height="45"
-                    Canvas.Left="120"
+                    Canvas.Left="110"
                     Canvas.Top="690"
                     Background="Transparent"
-                    BorderThickness="0">
+                    BorderThickness="0"
+                    Click="MainMenu_Click"
+                    Cursor="Hand">
 
                 <Grid>
 

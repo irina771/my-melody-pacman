@@ -34,8 +34,6 @@
                    Canvas.Left="70"
                    Canvas.Top="250"/>
 
-
-            <!-- Lazo izquierdo -->
             <Image Source="avares://capstone-Progra/Assets/image/lazo.gif"
                    Width="55"
                    Canvas.Left="45"
@@ -72,7 +70,6 @@
             </Button>
 
 
-            <!-- Lazo derecho -->
             <Image Source="avares://capstone-Progra/Assets/image/lazo.gif"
                    Width="55"
                    Canvas.Left="350"
@@ -88,7 +85,8 @@
                     BorderThickness="0"
                     HorizontalContentAlignment="Stretch"
                     VerticalContentAlignment="Stretch"
-                    Cursor="Hand">
+                    Cursor="Hand"
+                    Click="Instructions_Click">
 
                 <Grid>
 
@@ -117,7 +115,8 @@
                     BorderThickness="0"
                     HorizontalContentAlignment="Stretch"
                     VerticalContentAlignment="Stretch"
-                    Cursor="Hand">
+                    Cursor="Hand"
+                    Click="Records_Click">
 
                 <Grid>
 

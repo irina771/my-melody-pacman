@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Avalonia;
 using Avalonia.Controls;
@@ -9,24 +10,29 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using capstone_Progra.Models;
+using capstone_Progra.ViewModels;
+using capstone_Progra.Services;
 
 namespace capstone_Progra.Views;
 
 public partial class GameView : UserControl
 {
-    private readonly MainWindow? _mainWindow;
-    private readonly GameEngine _engine = new();
-    private readonly DispatcherTimer _timer = new();
-
+    private MainWindow? _mainWindow;
+    private GameEngine _engine = new();
+    private DispatcherTimer _timer = new();
+    private GameViewModel _viewModel;
     private Bitmap? _pacmanOpen;
     private Bitmap? _pacmanClosed;
     private Bitmap? _frutillaBitmap;
+    private Dictionary<string, Bitmap> _ghostBitmaps = new();
 
     private const double TileSize = 20.0;
 
     public GameView()
     {
         InitializeComponent();
+        _viewModel = new GameViewModel(_engine, new AudioService());
+        DataContext = _viewModel;
         InitGame();
     }
 
@@ -34,6 +40,8 @@ public partial class GameView : UserControl
     {
         InitializeComponent();
         _mainWindow = mainWindow;
+        _viewModel = new GameViewModel(_engine, new AudioService());
+        DataContext = _viewModel;
         InitGame();
     }
 
@@ -42,21 +50,26 @@ public partial class GameView : UserControl
         LoadAssets();
         LoadMapFile();
 
-        _engine.OnScoreChanged += UpdateScoreUI;
+        _engine.OnLivesChanged += UpdateLivesUI;
+        _engine.OnGameOver += HandleGameOver;
 
         _timer.Interval = TimeSpan.FromMilliseconds(130);
         _timer.Tick += GameLoopTick;
 
+        // Se ejecuta cuando el control se carga en la pantalla
         AttachedToVisualTree += (s, e) =>
         {
             GameCanvas.Focus();
             _timer.Start();
+            UpdateLivesUI();
             RenderMap();
+            _viewModel.OnMusic();
         };
 
         DetachedFromVisualTree += (s, e) =>
         {
             _timer.Stop();
+            _viewModel.OffMusic();
         };
 
         KeyDown += OnKeyDown;
@@ -69,10 +82,16 @@ public partial class GameView : UserControl
             _pacmanOpen = new Bitmap(AssetLoader.Open(new Uri("avares://capstone-Progra/Assets/image/melody-pacman_open.png")));
             _pacmanClosed = new Bitmap(AssetLoader.Open(new Uri("avares://capstone-Progra/Assets/image/melody-pacman_closed.png")));
             _frutillaBitmap = new Bitmap(AssetLoader.Open(new Uri("avares://capstone-Progra/Assets/image/frutilla.png")));
+
+            string[] kuromiFiles = { "kuromi1.png", "kuromi2.png", "kuromi3.png", "kuromi4.png" };
+            foreach (var file in kuromiFiles)
+            {
+                _ghostBitmaps[file] = new Bitmap(AssetLoader.Open(new Uri($"avares://capstone-Progra/Assets/image/{file}")));
+            }
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Error cargando recursos de imagen: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Error cargando los assets: {ex.Message}");
         }
     }
 
@@ -87,7 +106,7 @@ public partial class GameView : UserControl
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Error cargando map1.txt: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Error cargando el mapa: map1.txt: {ex.Message}");
         }
     }
 
@@ -97,9 +116,17 @@ public partial class GameView : UserControl
         RenderMap();
     }
 
-    private void UpdateScoreUI()
+    private void UpdateLivesUI()
     {
-        ScoreTextBlock.Text = _engine.Score.ToString();
+        Life1.IsVisible = _engine.Lives >= 1;
+        Life2.IsVisible = _engine.Lives >= 2;
+        Life3.IsVisible = _engine.Lives >= 3;
+    }
+
+    private void HandleGameOver()
+    {
+        _timer.Stop();
+        _mainWindow?.ShowGameOver(_engine.Score);
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
@@ -129,7 +156,7 @@ public partial class GameView : UserControl
     {
         GameCanvas.Children.Clear();
 
-        // 1. Dibujar Mapa (Paredes, Puntos, Frutilla)
+        // Dibujo Mapa (paredes, puntos y frutilla)
         for (int r = 0; r < GameEngine.Rows; r++)
         {
             for (int c = 0; c < GameEngine.Cols; c++)
@@ -197,7 +224,7 @@ public partial class GameView : UserControl
             }
         }
 
-        // 2. Dibujar a Pac-Man con animación de boca abierta/cerrada y rotación
+        //dibujo a Pac-Man con animación de boca abierta/cerrada y rotación (Lo tengo que hacer mas grande al lab)
         Bitmap? pacmanSprite = _engine.IsOpenMouth ? _pacmanOpen : _pacmanClosed;
         if (pacmanSprite != null)
         {
@@ -216,6 +243,27 @@ public partial class GameView : UserControl
             Canvas.SetLeft(pacmanImg, px);
             Canvas.SetTop(pacmanImg, py);
             GameCanvas.Children.Add(pacmanImg);
+        }
+
+        //Dibujo Fantasmas
+        foreach (var ghost in _engine.Ghosts)
+        {
+            if (_ghostBitmaps.TryGetValue(ghost.ImageName, out var ghostBitmap))
+            {
+                double gx = ghost.X * TileSize - 1;
+                double gy = ghost.Y * TileSize - 1;
+
+                var ghostImg = new Image
+                {
+                    Source = ghostBitmap,
+                    Width = 22,
+                    Height = 22
+                };
+
+                Canvas.SetLeft(ghostImg, gx);
+                Canvas.SetTop(ghostImg, gy);
+                GameCanvas.Children.Add(ghostImg);
+            }
         }
     }
 }

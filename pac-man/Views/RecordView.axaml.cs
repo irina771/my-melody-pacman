@@ -1,21 +1,24 @@
 using Avalonia.Controls;
-
+using Avalonia.Interactivity;
 namespace capstone_Progra.Views;
 
 public partial class RecordView : UserControl
 {
     private readonly MainWindow? _mainWindow;
 
-    // Constructor para Avalonia / diseñador
     public RecordView()
     {
         InitializeComponent();
     }
 
-    // Constructor para navegar desde MainWindow
     public RecordView(MainWindow mainWindow)
     {
         InitializeComponent();
         _mainWindow = mainWindow;
+    }
+
+    private void Start_Click(object? sender, RoutedEventArgs e)
+    {
+        _mainWindow?.ShowStart();
     }
 }

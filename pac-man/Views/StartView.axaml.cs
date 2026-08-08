@@ -22,4 +22,19 @@ public partial class StartView : UserControl
     {
         _mainWindow?.ShowGame();
     }
+
+    private void Instructions_Click(object? sender, RoutedEventArgs e)
+    {
+        _mainWindow?.ShowInstructions();
+    }
+
+    private void Exit_Click(object? sender, RoutedEventArgs e)
+    {
+        _mainWindow?.Close();
+    }
+
+    private void Records_Click(object? sender, RoutedEventArgs e)
+    {
+        _mainWindow?.ShowRecords();
+    }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 
 namespace capstone_Progra.Models;
@@ -19,14 +20,15 @@ public class GameEngine
     public const int Cols = 28;
     public const int Rows = 31;
 
-    public TileType[,] Grid { get; private set; } = new TileType[Rows, Cols];
+    public TileType[,] Grid { get; set; } = new TileType[Rows, Cols];
 
-    public int Score { get; private set; } = 0;
+    public int Score { get; set; } = 0;
     public int Lives { get; set; } = 3;
     public int Level { get; set; } = 1;
-
     public int PacManX { get; set; } = 13;
     public int PacManY { get; set; } = 21;
+    public int PacManSpawnX { get; set; } = 13;
+    public int PacManSpawnY { get; set; } = 21;
 
     public int DirX { get; set; } = 0;
     public int DirY { get; set; } = 0;
@@ -34,17 +36,33 @@ public class GameEngine
     public int NextDirX { get; set; } = 0;
     public int NextDirY { get; set; } = 0;
 
-    public bool IsOpenMouth { get; private set; } = true;
+    public bool IsOpenMouth { get; set; } = true;
 
-    // degrees: 0=Right, 90=Down, 180=Left, 270=Up
-    public double RotationAngle { get; private set; } = 0; 
+    public double RotationAngle { get; set; } = 0; 
 
-    public bool IsGameOver { get; private set; } = false;
+    public bool IsGameOver { get; set; } = false;
 
+    public List<Ghost> Ghosts { get; set; } = new();
+    public Random _random = new();
+
+    // event avisa a las otras clases cuando ocurre algo
     public event Action? OnScoreChanged;
+    public event Action? OnLivesChanged;
+    public event Action? OnGameOver;
+    public event Action<TileType>? EatItem;
 
     public GameEngine()
     {
+        InitGhosts();
+    }
+
+    public void InitGhosts()
+    {
+        Ghosts.Clear();
+        Ghosts.Add(new Ghost(1, 12, 13, "kuromi1.png"));
+        Ghosts.Add(new Ghost(2, 13, 13, "kuromi2.png"));
+        Ghosts.Add(new Ghost(3, 14, 13, "kuromi3.png"));
+        Ghosts.Add(new Ghost(4, 15, 13, "kuromi4.png"));
     }
 
     public void LoadMap(string mapContent)
@@ -74,6 +92,8 @@ public class GameEngine
                         Grid[r, c] = TileType.Empty;
                         PacManX = c;
                         PacManY = r;
+                        PacManSpawnX = c;
+                        PacManSpawnY = r;
                         break;
                     case 'C':
                     case '-':
@@ -85,9 +105,11 @@ public class GameEngine
                     default:
                         Grid[r, c] = TileType.Empty;
                         break;
+
                 }
             }
         }
+        InitGhosts();
     }
 
     public void RequestDirection(int dx, int dy)
@@ -100,7 +122,10 @@ public class GameEngine
     {
         if (IsGameOver) return;
 
-        // Cambia a la dirección solicitada si no hay pared
+        int prevPacX = PacManX;
+        int prevPacY = PacManY;
+
+        //Cambia a la dirección solicitada si no hay pared
         if (CanMove(PacManX, PacManY, NextDirX, NextDirY))
         {
             DirX = NextDirX;
@@ -112,37 +137,147 @@ public class GameEngine
             else if (DirX == 0 && DirY == -1) RotationAngle = 270;
         }
 
-        // Si se puede mover en la dirección actual
+        // Si se puede mover en la dirección actual...
         if (CanMove(PacManX, PacManY, DirX, DirY))
         {
             PacManX += DirX;
             PacManY += DirY;
 
-            // Túneles lateral
+            // Tuneles laterales
             if (PacManX < 0) PacManX = Cols - 1;
             else if (PacManX >= Cols) PacManX = 0;
 
             IsOpenMouth = !IsOpenMouth;
 
-            // Come elementos
+            // Come los items
             TileType currentTile = Grid[PacManY, PacManX];
             if (currentTile == TileType.SmallDot)
             {
                 Grid[PacManY, PacManX] = TileType.Empty;
                 Score += 10;
                 OnScoreChanged?.Invoke();
+                EatItem?.Invoke(currentTile);
             }
             else if (currentTile == TileType.BigDot)
             {
                 Grid[PacManY, PacManX] = TileType.Empty;
                 Score += 50;
                 OnScoreChanged?.Invoke();
+                EatItem?.Invoke(currentTile);
             }
             else if (currentTile == TileType.Cherry)
             {
                 Grid[PacManY, PacManX] = TileType.Empty;
                 Score += 100;
                 OnScoreChanged?.Invoke();
+                EatItem?.Invoke(currentTile);
+            }
+        }
+
+        // Mueven los fantasmas de forma aleatoria
+        MoveGhosts(prevPacX, prevPacY);
+
+        // Verifica lacolisión tras movimiento
+        CheckCollisions(prevPacX, prevPacY, null);
+    }
+
+    private void MoveGhosts(int prevPacX, int prevPacY)
+    {
+        (int dx, int dy)[] directions = { (0, -1), (0, 1), (-1, 0), (1, 0) };
+        var prevGhostPositions = new Dictionary<Ghost, (int x, int y)>();
+
+        foreach (var ghost in Ghosts)
+        {
+            prevGhostPositions[ghost] = (ghost.X, ghost.Y);
+            List<(int dx, int dy)> validDirs = new();
+
+            // Direcciones validas
+            foreach (var d in directions)
+            {
+                if (CanMove(ghost.X, ghost.Y, d.dx, d.dy))
+                {
+                    validDirs.Add(d);
+                }
+            }
+
+            if (validDirs.Count > 0)
+            {
+                // Preferir no retroceder salvo que sea callejón sin salida
+                List<(int dx, int dy)> preferredDirs = validDirs.FindAll(d => !(d.dx == -ghost.DirX && d.dy == -ghost.DirY));
+                (int selectedDx, int selectedDy) choice;
+                if (preferredDirs.Count > 0)
+                {
+                    choice = preferredDirs[_random.Next(preferredDirs.Count)];
+                }
+                else
+                {
+                    choice = validDirs[_random.Next(validDirs.Count)];
+                }
+
+                ghost.DirX = choice.selectedDx;
+                ghost.DirY = choice.selectedDy;
+                ghost.X += ghost.DirX;
+                ghost.Y += ghost.DirY;
+
+                // Tuneles laterales para fantasmas
+                if (ghost.X < 0) ghost.X = Cols - 1;
+                else if (ghost.X >= Cols) ghost.X = 0;
+            }
+        }
+
+        // Verifica la colisión tras el movimiento
+        CheckCollisions(prevPacX, prevPacY, prevGhostPositions);
+    }
+
+    private void CheckCollisions(int prevPacX, int prevPacY, Dictionary<Ghost, (int x, int y)>? prevGhostPositions)
+    {
+        if (IsGameOver) return;
+
+        bool collision = false;
+        foreach (var ghost in Ghosts)
+        {
+            // Mismo casillero
+            if (ghost.X == PacManX && ghost.Y == PacManY)
+            {
+                collision = true;
+                break;
+            }
+
+            // Intercambio de casilleros
+            if (prevGhostPositions != null && prevGhostPositions.TryGetValue(ghost, out var prevPos))
+            {
+                if (ghost.X == prevPacX && ghost.Y == prevPacY && prevPos.x == PacManX && prevPos.y == PacManY)
+                {
+                    collision = true;
+                    break;
+                }
+            }
+        }
+
+        if (collision)
+        {
+            Lives--;
+            OnLivesChanged?.Invoke();
+
+            if (Lives <= 0)
+            {
+                IsGameOver = true;
+                OnGameOver?.Invoke();
+            }
+            else
+            {
+                // Reiniciar las posiciones
+                PacManX = PacManSpawnX;
+                PacManY = PacManSpawnY;
+                DirX = 0;
+                DirY = 0;
+                NextDirX = 0;
+                NextDirY = 0;
+
+                foreach (var g in Ghosts)
+                {
+                    g.ResetPosition();
+                }
             }
         }
     }
@@ -154,10 +289,11 @@ public class GameEngine
         int targetX = currentX + dx;
         int targetY = currentY + dy;
 
-        // Permitir túneles
+        // Permitir llstúneles
         if (targetX < 0 || targetX >= Cols) return true;
         if (targetY < 0 || targetY >= Rows) return false;
 
         return Grid[targetY, targetX] != TileType.Wall;
     }
 }
+

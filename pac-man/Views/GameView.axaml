@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="capstone_Progra.Views.GameView">
+             xmlns:vm="using:capstone_Progra.ViewModels"
+             x:Class="capstone_Progra.Views.GameView"
+             x:DataType="vm:GameViewModel">
 
     <Grid>
 
@@ -19,7 +21,7 @@
                     BorderBrush="#F4B8CD"
                     BorderThickness="2">
 
-                <Grid ColumnDefinitions="*,Auto,*,Auto,*">
+                <Grid ColumnDefinitions="*,Auto,*,Auto,*,Auto,Auto">
 
                     <!-- PUNTOS -->
                     <StackPanel Grid.Column="0"
@@ -41,7 +43,7 @@
                                        RadiusY="10"
                                        Fill="#FFF7FA"/>
                             <TextBlock x:Name="ScoreTextBlock"
-                                       Text="0"
+                                       Text="{Binding Score}"
                                        FontFamily="Comic Sans MS"
                                        Foreground="#D85D83"
                                        FontWeight="Bold"
@@ -51,7 +53,6 @@
                         </Grid>
                     </StackPanel>
 
-                    <!-- DIVISOR 1 -->
                     <Rectangle Grid.Column="1"
                                Width="1.5"
                                Height="55"
@@ -78,16 +79,15 @@
                                     HorizontalAlignment="Center"
                                     Height="42"
                                     VerticalAlignment="Center">
-                            <Image Source="avares://capstone-Progra/Assets/image/melody-icono.png"
+                            <Image x:Name="Life1" Source="avares://capstone-Progra/Assets/image/melody-icono.png"
                                    Width="36" Height="36"/>
-                            <Image Source="avares://capstone-Progra/Assets/image/melody-icono.png"
+                            <Image x:Name="Life2" Source="avares://capstone-Progra/Assets/image/melody-icono.png"
                                    Width="36" Height="36"/>
-                            <Image Source="avares://capstone-Progra/Assets/image/melody-icono.png"
+                            <Image x:Name="Life3" Source="avares://capstone-Progra/Assets/image/melody-icono.png"
                                    Width="36" Height="36"/>
                         </StackPanel>
                     </StackPanel>
 
-                    <!-- DIVISOR 2 -->
                     <Rectangle Grid.Column="3"
                                Width="1.5"
                                Height="55"
@@ -117,7 +117,7 @@
                                        RadiusY="10"
                                        Fill="#FFF7FA"/>
                             <TextBlock x:Name="LevelTextBlock"
-                                       Text="1"
+                                       Text="{Binding Level}"
                                        FontFamily="Comic Sans MS"
                                        Foreground="#D85D83"
                                        FontWeight="Bold"
@@ -127,11 +127,40 @@
                         </Grid>
                     </StackPanel>
 
+                    <!-- Boton sonido -->
+                    <Rectangle Grid.Column="5"
+                               Width="1.5"
+                               Height="55"
+                               Stroke="#F4B8CD"
+                               StrokeThickness="1.5"
+                               StrokeDashArray="4,3"
+                               VerticalAlignment="Center"
+                               Margin="5,0"/>
+
+                    <Button Grid.Column="6"
+                            Command="{Binding ToggleMuteCommand}"
+                            Width="42"
+                            Height="42"
+                            CornerRadius="21"
+                            Background="#FFF7FA"
+                            BorderBrush="#F4B8CD"
+                            BorderThickness="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            ToolTip.Tip="Silenciar / Activar Música"
+                            Margin="5,0,0,0">
+                        <TextBlock Text="{Binding MuteButton}"
+                                   FontSize="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Button>
+
                 </Grid>
 
             </Border>
 
-            <!-- Aquí va el laberinto -->
+            <!-- laberinto -->
             <Border Grid.Row="1"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"

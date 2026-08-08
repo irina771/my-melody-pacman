@@ -1,0 +1,65 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="capstone_Progra.Views.InstructionsView"
+        Title="Instructions"
+        Width="500"
+        Height="400"
+        CanResize="False"
+        Background="#1E121E"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid>  
+    <!-- Título -->
+    <TextBlock Text="Instrucciones"
+               FontSize="32"
+               FontWeight="Bold"
+               Foreground="#F4B8CD"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Top"
+               Margin="0, 30, 0, 0"/>
+
+    <!-- Contenedor principal-->
+    <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="12">
+
+        <TextBlock Text="Usa las flechas para mover a My Melody:"
+                   FontSize="18"
+                   Foreground="White"
+                   HorizontalAlignment="Center"/>
+
+        <!-- Esto hare mas adelante-->
+        <!-- <Image Source="avares://capstone-Progra/Assets/image/teclas.png"
+               Width="350"
+               HorizontalAlignment="Center"/> -->
+
+        <TextBlock Text="Objetivo: Recolecta todos los puntos 🔵 y 🍓 para pasar de nivel."
+                   FontSize="16"
+                   Foreground="White"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   Margin="0, 10, 0, 0"/>
+
+        <TextBlock Text="Cuidado con Kuromi y sus amigos, te quitan vida 💖."  
+                   FontSize="16"
+                   Foreground="White"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"/>
+
+        <Button Content="Regresar"
+                FontSize="18"
+                Width="200"
+                Height="50"
+                Background="#F4B8CD"
+                Foreground="White"
+                FontWeight="Bold"
+                Margin="0, 10, 0, 0"
+                BorderThickness="0"
+                CornerRadius="25"
+                Click="BackButton_Click"
+                Cursor="Hand"/>
+    </StackPanel>
+
+</Grid>
+
+</Window>

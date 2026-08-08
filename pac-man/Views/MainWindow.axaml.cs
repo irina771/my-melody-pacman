@@ -26,8 +26,14 @@ public partial class MainWindow : Window
     {
         MainContent.Content = new RecordView(this);
     }
-    public void ShowGameOver()
+    public void ShowGameOver(int score = 0)
     {
-        MainContent.Content = new GameOverView(this);
+        MainContent.Content = new GameOverView(this, score);
+    }
+    
+    public void ShowInstructions()
+    {
+        var instructionsWindow = new InstructionsView(this);
+        instructionsWindow.ShowDialog(this);
     }
 }
