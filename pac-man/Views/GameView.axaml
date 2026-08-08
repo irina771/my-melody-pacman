@@ -183,6 +183,8 @@
                         HorizontalAlignment="Left"
                         Margin="20"/>
 
+                <Image Source="avares://capstone-Progra/Assets/image/teclas.png"
+                    Width="300" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="20"/>
             </Grid>
 
         </Grid>

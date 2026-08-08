@@ -28,10 +28,9 @@
                    Foreground="White"
                    HorizontalAlignment="Center"/>
 
-        <!-- Esto hare mas adelante-->
-        <!-- <Image Source="avares://capstone-Progra/Assets/image/teclas.png"
-               Width="350"
-               HorizontalAlignment="Center"/> -->
+        <Image Source="avares://capstone-Progra/Assets/image/teclas.png"
+                Width="150"
+                HorizontalAlignment="Center"/>
 
         <TextBlock Text="Objetivo: Recolecta todos los puntos 🔵 y 🍓 para pasar de nivel."
                    FontSize="16"

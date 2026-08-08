@@ -14,7 +14,7 @@ public class AudioService : IAudioService
     private IWavePlayer? _bgmPlayer;
     private AudioFileReader? _bgmReader;
     
-    // Pool for eating sounds
+    // Pool de sonidos de comer
     private const int EatingPoolSize = 4;
     private IWavePlayer?[] _eatingPlayers = new IWavePlayer?[EatingPoolSize];
     private AudioFileReader?[] _eatingReaders = new AudioFileReader?[EatingPoolSize];
@@ -48,7 +48,7 @@ public class AudioService : IAudioService
             ExtractAsset("avares://capstone-Progra/Assets/audio/cute piano and bells mp3.mp3", _bgmPath);
             ExtractAsset("avares://capstone-Progra/Assets/audio/anime-girl-eating.mp3", _eatingPath);
 
-            // Init Background Music
+            //inicializar el reproductor de música de fondo
             if (File.Exists(_bgmPath))
             {
                 _bgmReader = new AudioFileReader(_bgmPath);
@@ -58,7 +58,7 @@ public class AudioService : IAudioService
                 {
                     if (_bgmReader != null && _bgmPlayer != null)
                     {
-                        // Check if we reached the end of the file to loop it
+                        // Reiniciar la música de fondo cuando termine
                         if (_bgmReader.Position >= _bgmReader.Length)
                         {
                             _bgmReader.Position = 0;
@@ -68,7 +68,7 @@ public class AudioService : IAudioService
                 };
             }
 
-            // Init Eating Sounds Pool
+            // iniciar el pool de sonidos de comer
             if (File.Exists(_eatingPath))
             {
                 for (int i = 0; i < EatingPoolSize; i++)
@@ -81,7 +81,7 @@ public class AudioService : IAudioService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"AudioService initialization error: {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Error en AudioService: {ex.Message}");
         }
     }
 
