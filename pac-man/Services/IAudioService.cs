@@ -9,4 +9,6 @@ public interface IAudioService
     void OffMusic();
     void PlayEatingSound();
     void ToggleMute();
+    void PlayGameOverMusic();
+    void StopGameOverMusic();
 }

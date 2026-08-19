@@ -11,6 +11,7 @@ public enum TileType
     SmallDot,
     BigDot,
     Cherry,
+    Cupcake,
     GhostHouse,
     Tunnel
 }
@@ -42,6 +43,9 @@ public class GameEngine
 
     public bool IsGameOver { get; set; } = false;
 
+    public int FrightenedTimer { get; set; } = 0;
+    public int GhostsEatenCount { get; set; } = 0;
+
     public List<Ghost> Ghosts { get; set; } = new();
     public Random _random = new();
 
@@ -59,10 +63,10 @@ public class GameEngine
     public void InitGhosts()
     {
         Ghosts.Clear();
-        Ghosts.Add(new Ghost(1, 12, 13, "kuromi1.png"));
-        Ghosts.Add(new Ghost(2, 13, 13, "kuromi2.png"));
-        Ghosts.Add(new Ghost(3, 14, 13, "kuromi3.png"));
-        Ghosts.Add(new Ghost(4, 15, 13, "kuromi4.png"));
+        Ghosts.Add(new Ghost(1, GhostType.Blinky, 12, 13, "kuromi1.png"));
+        Ghosts.Add(new Ghost(2, GhostType.Pinky, 13, 13, "kuromi2.png"));
+        Ghosts.Add(new Ghost(3, GhostType.Inky, 14, 13, "kuromi3.png"));
+        Ghosts.Add(new Ghost(4, GhostType.Clyde, 15, 13, "kuromi4.png"));
     }
 
     public void LoadMap(string mapContent)
@@ -102,6 +106,9 @@ public class GameEngine
                     case 'T':
                         Grid[r, c] = TileType.Tunnel;
                         break;
+                    case 'B':
+                        Grid[r, c] = TileType.Cupcake;
+                        break;
                     default:
                         Grid[r, c] = TileType.Empty;
                         break;
@@ -112,6 +119,7 @@ public class GameEngine
         InitGhosts();
     }
 
+    //guarda la dirección que solicita el jugador sin cambiar todavia la dirección actual
     public void RequestDirection(int dx, int dy)
     {
         NextDirX = dx;
@@ -121,6 +129,15 @@ public class GameEngine
     public void Update()
     {
         if (IsGameOver) return;
+
+        if (FrightenedTimer > 0)
+        {
+            FrightenedTimer--;
+            if (FrightenedTimer == 0)
+            {
+                foreach (var g in Ghosts) g.IsFrightened = false;
+            }
+        }
 
         int prevPacX = PacManX;
         int prevPacY = PacManY;
@@ -162,6 +179,10 @@ public class GameEngine
             {
                 Grid[PacManY, PacManX] = TileType.Empty;
                 Score += 50;
+                FrightenedTimer = 50; // dura aprox 6.5 segundos
+                GhostsEatenCount = 0;
+                foreach (var g in Ghosts) g.IsFrightened = true;
+                
                 OnScoreChanged?.Invoke();
                 EatItem?.Invoke(currentTile);
             }
@@ -172,9 +193,16 @@ public class GameEngine
                 OnScoreChanged?.Invoke();
                 EatItem?.Invoke(currentTile);
             }
+            else if (currentTile == TileType.Cupcake)
+            {
+                Grid[PacManY, PacManX] = TileType.Empty;
+                Score += 200;
+                OnScoreChanged?.Invoke();
+                EatItem?.Invoke(currentTile);
+            }
         }
 
-        // Mueven los fantasmas de forma aleatoria
+        // Mueven los fantasmas
         MoveGhosts(prevPacX, prevPacY);
 
         // Verifica lacolisión tras movimiento
@@ -185,9 +213,13 @@ public class GameEngine
     {
         (int dx, int dy)[] directions = { (0, -1), (0, 1), (-1, 0), (1, 0) };
         var prevGhostPositions = new Dictionary<Ghost, (int x, int y)>();
+        
+        Ghost blinky = Ghosts.Find(g => g.Type == GhostType.Blinky) ?? Ghosts[0];
 
         foreach (var ghost in Ghosts)
         {
+            if (ghost.IsDead) continue;
+            
             prevGhostPositions[ghost] = (ghost.X, ghost.Y);
             List<(int dx, int dy)> validDirs = new();
 
@@ -204,18 +236,70 @@ public class GameEngine
             {
                 // Preferir no retroceder salvo que sea callejón sin salida
                 List<(int dx, int dy)> preferredDirs = validDirs.FindAll(d => !(d.dx == -ghost.DirX && d.dy == -ghost.DirY));
-                (int selectedDx, int selectedDy) choice;
-                if (preferredDirs.Count > 0)
+                if (preferredDirs.Count == 0) preferredDirs = validDirs;
+
+                (int dx, int dy) choice = preferredDirs[0];
+
+                if (ghost.IsFrightened)
                 {
                     choice = preferredDirs[_random.Next(preferredDirs.Count)];
                 }
                 else
                 {
-                    choice = validDirs[_random.Next(validDirs.Count)];
+                    int targetX = PacManX;
+                    int targetY = PacManY;
+                    
+                    switch (ghost.Type)
+                    {
+                        case GhostType.Blinky:
+                            targetX = PacManX;
+                            targetY = PacManY;
+                            break;
+                        case GhostType.Pinky:
+                            targetX = PacManX + (DirX * 4);
+                            targetY = PacManY + (DirY * 4);
+                            break;
+                        case GhostType.Inky:
+                            int refX = PacManX + (DirX * 2);
+                            int refY = PacManY + (DirY * 2);
+                            targetX = refX + (refX - blinky.X);
+                            targetY = refY + (refY - blinky.Y);
+                            break;
+                        case GhostType.Clyde:
+                            int distSq = (ghost.X - PacManX) * (ghost.X - PacManX) + (ghost.Y - PacManY) * (ghost.Y - PacManY);
+                            if (distSq > 64)
+                            {
+                                targetX = PacManX;
+                                targetY = PacManY;
+                            }
+                            else
+                            {
+                                targetX = 0;
+                                targetY = Rows - 1;
+                            }
+                            break;
+                    }
+
+                    //calcula la distancia al objetivo
+                    double minDist = double.MaxValue;
+                    foreach (var d in preferredDirs)
+                    {
+                        //hace el calculo de la posición siguiente
+                        int nextX = ghost.X + d.dx;
+                        int nextY = ghost.Y + d.dy;
+                        //hace el calculo de que tan lejos esta del objetivo
+                        double dist = (nextX - targetX) * (nextX - targetX) + (nextY - targetY) * (nextY - targetY);
+                        //si la distancia es menor, se queda con esa dirección
+                        if (dist < minDist)
+                        {
+                            minDist = dist;
+                            choice = d;
+                        }
+                    }
                 }
 
-                ghost.DirX = choice.selectedDx;
-                ghost.DirY = choice.selectedDy;
+                ghost.DirX = choice.dx;
+                ghost.DirY = choice.dy;
                 ghost.X += ghost.DirX;
                 ghost.Y += ghost.DirY;
 
@@ -242,41 +326,47 @@ public class GameEngine
                 collision = true;
                 break;
             }
-
-            // Intercambio de casilleros
-            if (prevGhostPositions != null && prevGhostPositions.TryGetValue(ghost, out var prevPos))
-            {
-                if (ghost.X == prevPacX && ghost.Y == prevPacY && prevPos.x == PacManX && prevPos.y == PacManY)
-                {
-                    collision = true;
-                    break;
-                }
-            }
         }
 
         if (collision)
         {
-            Lives--;
-            OnLivesChanged?.Invoke();
-
-            if (Lives <= 0)
+            var collidedGhost = Ghosts.Find(g => g.X == PacManX && g.Y == PacManY);
+            if (collidedGhost == null && prevGhostPositions != null)
             {
-                IsGameOver = true;
-                OnGameOver?.Invoke();
+                collidedGhost = Ghosts.Find(g => g.X == prevPacX && g.Y == prevPacY);
+            }
+            
+            if (collidedGhost != null && collidedGhost.IsFrightened)
+            {
+                GhostsEatenCount++;
+                Score += 200 * (int)Math.Pow(2, GhostsEatenCount - 1);
+                OnScoreChanged?.Invoke();
+                collidedGhost.ResetPosition();
             }
             else
             {
-                // Reiniciar las posiciones
-                PacManX = PacManSpawnX;
-                PacManY = PacManSpawnY;
-                DirX = 0;
-                DirY = 0;
-                NextDirX = 0;
-                NextDirY = 0;
+                Lives--;
+                OnLivesChanged?.Invoke();
 
-                foreach (var g in Ghosts)
+                if (Lives <= 0)
                 {
-                    g.ResetPosition();
+                    IsGameOver = true;
+                    OnGameOver?.Invoke();
+                }
+                else
+                {
+                    // Reiniciar las posiciones
+                    PacManX = PacManSpawnX;
+                    PacManY = PacManSpawnY;
+                    DirX = 0;
+                    DirY = 0;
+                    NextDirX = 0;
+                    NextDirY = 0;
+
+                    foreach (var g in Ghosts)
+                    {
+                        g.ResetPosition();
+                    }
                 }
             }
         }

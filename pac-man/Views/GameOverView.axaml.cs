@@ -1,11 +1,13 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using capstone_Progra.Services;
 
 namespace capstone_Progra.Views;
 
 public partial class GameOverView : UserControl
 {
     private readonly MainWindow? _mainWindow;
+    private readonly IAudioService? _audioService;
 
     public GameOverView()
     {
@@ -16,7 +18,11 @@ public partial class GameOverView : UserControl
     {
         InitializeComponent();
         _mainWindow = mainWindow;
+        _audioService = new AudioService();
         FinalScoreTextBlock.Text = finalScore.ToString();
+        
+        AttachedToVisualTree += (s, e) => _audioService.PlayGameOverMusic();
+        DetachedFromVisualTree += (s, e) => _audioService.StopGameOverMusic();
     }
 
     private void PlayAgain_Click(object? sender, RoutedEventArgs e)

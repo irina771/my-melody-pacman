@@ -24,8 +24,10 @@ public partial class GameView : UserControl
     private Bitmap? _pacmanOpen;
     private Bitmap? _pacmanClosed;
     private Bitmap? _frutillaBitmap;
+    private Bitmap? _cupcakeBitmap;
     private Dictionary<string, Bitmap> _ghostBitmaps = new();
 
+    public const double EntitySize = 22.0;
     private const double TileSize = 20.0;
 
     public GameView()
@@ -82,6 +84,7 @@ public partial class GameView : UserControl
             _pacmanOpen = new Bitmap(AssetLoader.Open(new Uri("avares://capstone-Progra/Assets/image/melody-pacman_open.png")));
             _pacmanClosed = new Bitmap(AssetLoader.Open(new Uri("avares://capstone-Progra/Assets/image/melody-pacman_closed.png")));
             _frutillaBitmap = new Bitmap(AssetLoader.Open(new Uri("avares://capstone-Progra/Assets/image/frutilla.png")));
+            _cupcakeBitmap = new Bitmap(AssetLoader.Open(new Uri("avares://capstone-Progra/Assets/image/cupcake.png")));
 
             string[] kuromiFiles = { "kuromi1.png", "kuromi2.png", "kuromi3.png", "kuromi4.png" };
             foreach (var file in kuromiFiles)
@@ -220,6 +223,21 @@ public partial class GameView : UserControl
                             GameCanvas.Children.Add(cherryImg);
                         }
                         break;
+                        
+                    case TileType.Cupcake:
+                        if (_cupcakeBitmap != null)
+                        {
+                            var cupcakeImg = new Image
+                            {
+                                Source = _cupcakeBitmap,
+                                Width = 18,
+                                Height = 18
+                            };
+                            Canvas.SetLeft(cupcakeImg, x + 1);
+                            Canvas.SetTop(cupcakeImg, y + 1);
+                            GameCanvas.Children.Add(cupcakeImg);
+                        }
+                        break;
                 }
             }
         }
@@ -234,8 +252,8 @@ public partial class GameView : UserControl
             var pacmanImg = new Image
             {
                 Source = pacmanSprite,
-                Width = 22,
-                Height = 22,
+                Width = EntitySize,
+                Height = EntitySize,
                 RenderTransformOrigin = RelativePoint.Center,
                 RenderTransform = new RotateTransform(_engine.RotationAngle)
             };
@@ -256,13 +274,28 @@ public partial class GameView : UserControl
                 var ghostImg = new Image
                 {
                     Source = ghostBitmap,
-                    Width = 22,
-                    Height = 22
+                    Width = EntitySize,
+                    Height = EntitySize
                 };
 
                 Canvas.SetLeft(ghostImg, gx);
                 Canvas.SetTop(ghostImg, gy);
                 GameCanvas.Children.Add(ghostImg);
+
+                if (ghost.IsFrightened)
+                {
+                    var blueFilter = new Rectangle
+                    {
+                        Width = EntitySize,
+                        Height = EntitySize,
+                        Fill = new SolidColorBrush(Color.FromArgb(128, 0, 0, 255)),
+                        RadiusX = EntitySize / 2,
+                        RadiusY = EntitySize / 2
+                    };
+                    Canvas.SetLeft(blueFilter, gx);
+                    Canvas.SetTop(blueFilter, gy);
+                    GameCanvas.Children.Add(blueFilter);
+                }
             }
         }
     }

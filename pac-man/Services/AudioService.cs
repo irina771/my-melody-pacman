@@ -9,10 +9,13 @@ public class AudioService : IAudioService
 {
     private string? _bgmPath;
     private string? _eatingPath;
+    private string? _gameOverMusicPath;
     
     private bool _isMuted;
     private IWavePlayer? _bgmPlayer;
     private AudioFileReader? _bgmReader;
+    private IWavePlayer? _gameOverPlayer;
+    private AudioFileReader? _gameOverReader;
     
     // Pool de sonidos de comer
     private const int EatingPoolSize = 4;
@@ -44,9 +47,11 @@ public class AudioService : IAudioService
 
             _bgmPath = Path.Combine(tempDir, "cute_piano_and_bells.mp3");
             _eatingPath = Path.Combine(tempDir, "anime_girl_eating.mp3");
+            _gameOverMusicPath = Path.Combine(tempDir, "cute_vibraphone.mp3");
 
             ExtractAsset("avares://capstone-Progra/Assets/audio/cute piano and bells mp3.mp3", _bgmPath);
             ExtractAsset("avares://capstone-Progra/Assets/audio/anime-girl-eating.mp3", _eatingPath);
+            ExtractAsset("avares://capstone-Progra/Assets/audio/cute vibraphone mp3.mp3", _gameOverMusicPath);
 
             //inicializar el reproductor de música de fondo
             if (File.Exists(_bgmPath))
@@ -63,6 +68,24 @@ public class AudioService : IAudioService
                         {
                             _bgmReader.Position = 0;
                             _bgmPlayer.Play();
+                        }
+                    }
+                };
+            }
+
+            if (File.Exists(_gameOverMusicPath))
+            {
+                _gameOverReader = new AudioFileReader(_gameOverMusicPath);
+                _gameOverPlayer = new WaveOutEvent();
+                _gameOverPlayer.Init(_gameOverReader);
+                _gameOverPlayer.PlaybackStopped += (s, e) => 
+                {
+                    if (_gameOverReader != null && _gameOverPlayer != null)
+                    {
+                        if (_gameOverReader.Position >= _gameOverReader.Length)
+                        {
+                            _gameOverReader.Position = 0;
+                            _gameOverPlayer.Play();
                         }
                     }
                 };
@@ -137,5 +160,24 @@ public class AudioService : IAudioService
         {
             _bgmReader.Volume = _isMuted ? 0f : 1f;
         }
+        if (_gameOverReader != null)
+        {
+            _gameOverReader.Volume = _isMuted ? 0f : 1f;
+        }
+    }
+
+    public void PlayGameOverMusic()
+    {
+        if (_gameOverPlayer != null && _gameOverReader != null)
+        {
+            _gameOverReader.Position = 0;
+            _gameOverPlayer.Play();
+            ApplyMuteState();
+        }
+    }
+
+    public void StopGameOverMusic()
+    {
+        _gameOverPlayer?.Stop();
     }
 }

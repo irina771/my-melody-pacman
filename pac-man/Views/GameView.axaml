@@ -150,10 +150,14 @@
                             Cursor="Hand"
                             ToolTip.Tip="Silenciar / Activar Música"
                             Margin="5,0,0,0">
-                        <TextBlock Text="{Binding MuteButton}"
-                                   FontSize="20"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
+                        <Grid>
+                            <Image Source="avares://capstone-Progra/Assets/image/soundOn.png"
+                                   Width="24" Height="24"
+                                   IsVisible="{Binding !IsMuted}"/>
+                            <Image Source="avares://capstone-Progra/Assets/image/soundMute.png"
+                                   Width="24" Height="24"
+                                   IsVisible="{Binding IsMuted}"/>
+                        </Grid>
                     </Button>
 
                 </Grid>

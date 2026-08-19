@@ -23,7 +23,7 @@ public partial class GameViewModel : ViewModelBase
     private bool _isMuted;
 
     [ObservableProperty]
-    private string _muteButton = "🔊";
+    private string _muteButton = "avares://capstone-Progra/Assets/image/soundOn.png";
 
     public GameViewModel(GameEngine engine, IAudioService audioService)
     {
@@ -41,7 +41,7 @@ public partial class GameViewModel : ViewModelBase
 
     private void OnItemEaten(TileType tileType)
     {
-        if (tileType == TileType.SmallDot || tileType == TileType.BigDot || tileType == TileType.Cherry)
+        if (tileType == TileType.SmallDot || tileType == TileType.BigDot || tileType == TileType.Cherry || tileType == TileType.Cupcake)
         {
             _audioService.PlayEatingSound();
         }
@@ -52,7 +52,7 @@ public partial class GameViewModel : ViewModelBase
     {
         _audioService.ToggleMute();
         IsMuted = _audioService.IsMuted;
-        MuteButton = IsMuted ? "🔇" : "🔊";
+        MuteButton = IsMuted ? "avares://capstone-Progra/Assets/image/soundMute.png" : "avares://capstone-Progra/Assets/image/soundOn.png";
     }
 
     public void OnMusic()
