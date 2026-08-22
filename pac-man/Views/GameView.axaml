@@ -1,14 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:capstone_Progra.ViewModels"
-             x:Class="capstone_Progra.Views.GameView"
-             x:DataType="vm:GameViewModel">
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="using:capstone_Progra.ViewModels"
+            x:Class="capstone_Progra.Views.GameView"
+            x:DataType="vm:GameViewModel">
 
     <Grid>
 
         <!-- Fondo -->
         <Image Source="avares://capstone-Progra/Assets/image/fondo-export.png"
-               Stretch="Fill"/>
+            Stretch="Fill"/>
 
         <Grid RowDefinitions="130,*,120">
 
@@ -29,38 +29,38 @@
                                 VerticalAlignment="Center"
                                 Spacing="4">
                         <TextBlock Text="PUNTOS"
-                                   FontFamily="Comic Sans MS"
-                                   Foreground="#D85D83"
-                                   FontWeight="Bold"
-                                   FontSize="15"
-                                   HorizontalAlignment="Center"/>
+                                FontFamily="Comic Sans MS"
+                                Foreground="#D85D83"
+                                FontWeight="Bold"
+                                FontSize="15"
+                                HorizontalAlignment="Center"/>
 
                         <Grid Width="130" Height="42" HorizontalAlignment="Center">
                             <Rectangle Stroke="#F4B8CD"
-                                       StrokeThickness="2"
-                                       StrokeDashArray="4,3"
-                                       RadiusX="10"
-                                       RadiusY="10"
-                                       Fill="#FFF7FA"/>
+                                    StrokeThickness="2"
+                                    StrokeDashArray="4,3"
+                                    RadiusX="10"
+                                    RadiusY="10"
+                                    Fill="#FFF7FA"/>
                             <TextBlock x:Name="ScoreTextBlock"
-                                       Text="{Binding Score}"
-                                       FontFamily="Comic Sans MS"
-                                       Foreground="#D85D83"
-                                       FontWeight="Bold"
-                                       FontSize="22"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
+                                    Text="{Binding Score}"
+                                    FontFamily="Comic Sans MS"
+                                    Foreground="#D85D83"
+                                    FontWeight="Bold"
+                                    FontSize="22"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
                         </Grid>
                     </StackPanel>
 
                     <Rectangle Grid.Column="1"
-                               Width="1.5"
-                               Height="55"
-                               Stroke="#F4B8CD"
-                               StrokeThickness="1.5"
-                               StrokeDashArray="4,3"
-                               VerticalAlignment="Center"
-                               Margin="5,0"/>
+                            Width="1.5"
+                            Height="55"
+                            Stroke="#F4B8CD"
+                            StrokeThickness="1.5"
+                            StrokeDashArray="4,3"
+                            VerticalAlignment="Center"
+                            Margin="5,0"/>
 
                     <!-- VIDAS -->
                     <StackPanel Grid.Column="2"
@@ -68,11 +68,11 @@
                                 VerticalAlignment="Center"
                                 Spacing="4">
                         <TextBlock Text="VIDAS"
-                                   FontFamily="Comic Sans MS"
-                                   Foreground="#D85D83"
-                                   FontWeight="Bold"
-                                   FontSize="15"
-                                   HorizontalAlignment="Center"/>
+                                FontFamily="Comic Sans MS"
+                                Foreground="#D85D83"
+                                FontWeight="Bold"
+                                FontSize="15"
+                                HorizontalAlignment="Center"/>
 
                         <StackPanel Orientation="Horizontal"
                                     Spacing="6"
@@ -80,22 +80,22 @@
                                     Height="42"
                                     VerticalAlignment="Center">
                             <Image x:Name="Life1" Source="avares://capstone-Progra/Assets/image/melody-icono.png"
-                                   Width="36" Height="36"/>
+                                Width="36" Height="36"/>
                             <Image x:Name="Life2" Source="avares://capstone-Progra/Assets/image/melody-icono.png"
-                                   Width="36" Height="36"/>
+                                Width="36" Height="36"/>
                             <Image x:Name="Life3" Source="avares://capstone-Progra/Assets/image/melody-icono.png"
-                                   Width="36" Height="36"/>
+                                Width="36" Height="36"/>
                         </StackPanel>
                     </StackPanel>
 
                     <Rectangle Grid.Column="3"
-                               Width="1.5"
-                               Height="55"
-                               Stroke="#F4B8CD"
-                               StrokeThickness="1.5"
-                               StrokeDashArray="4,3"
-                               VerticalAlignment="Center"
-                               Margin="5,0"/>
+                            Width="1.5"
+                            Height="55"
+                            Stroke="#F4B8CD"
+                            StrokeThickness="1.5"
+                            StrokeDashArray="4,3"
+                            VerticalAlignment="Center"
+                            Margin="5,0"/>
 
                     <!-- NIVEL -->
                     <StackPanel Grid.Column="4"
@@ -103,39 +103,39 @@
                                 VerticalAlignment="Center"
                                 Spacing="4">
                         <TextBlock Text="NIVEL"
-                                   FontFamily="Comic Sans MS"
-                                   Foreground="#D85D83"
-                                   FontWeight="Bold"
-                                   FontSize="15"
-                                   HorizontalAlignment="Center"/>
+                                FontFamily="Comic Sans MS"
+                                Foreground="#D85D83"
+                                FontWeight="Bold"
+                                FontSize="15"
+                                HorizontalAlignment="Center"/>
 
                         <Grid Width="130" Height="42" HorizontalAlignment="Center">
                             <Rectangle Stroke="#F4B8CD"
-                                       StrokeThickness="2"
-                                       StrokeDashArray="4,3"
-                                       RadiusX="10"
-                                       RadiusY="10"
-                                       Fill="#FFF7FA"/>
+                                    StrokeThickness="2"
+                                    StrokeDashArray="4,3"
+                                    RadiusX="10"
+                                    RadiusY="10"
+                                    Fill="#FFF7FA"/>
                             <TextBlock x:Name="LevelTextBlock"
-                                       Text="{Binding Level}"
-                                       FontFamily="Comic Sans MS"
-                                       Foreground="#D85D83"
-                                       FontWeight="Bold"
-                                       FontSize="22"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
+                                    Text="{Binding Level}"
+                                    FontFamily="Comic Sans MS"
+                                    Foreground="#D85D83"
+                                    FontWeight="Bold"
+                                    FontSize="22"   
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
                         </Grid>
                     </StackPanel>
 
                     <!-- Boton sonido -->
                     <Rectangle Grid.Column="5"
-                               Width="1.5"
-                               Height="55"
-                               Stroke="#F4B8CD"
-                               StrokeThickness="1.5"
-                               StrokeDashArray="4,3"
-                               VerticalAlignment="Center"
-                               Margin="5,0"/>
+                            Width="1.5"
+                            Height="55"
+                            Stroke="#F4B8CD"
+                            StrokeThickness="1.5"
+                            StrokeDashArray="4,3"
+                            VerticalAlignment="Center"
+                            Margin="5,0"/>
 
                     <Button Grid.Column="6"
                             Command="{Binding ToggleMuteCommand}"
@@ -152,11 +152,11 @@
                             Margin="5,0,0,0">
                         <Grid>
                             <Image Source="avares://capstone-Progra/Assets/image/soundOn.png"
-                                   Width="24" Height="24"
-                                   IsVisible="{Binding !IsMuted}"/>
+                                    Width="24" Height="24"
+                                    IsVisible="{Binding !IsMuted}"/>
                             <Image Source="avares://capstone-Progra/Assets/image/soundMute.png"
-                                   Width="24" Height="24"
-                                   IsVisible="{Binding IsMuted}"/>
+                                    Width="24" Height="24"
+                                    IsVisible="{Binding IsMuted}"/>
                         </Grid>
                     </Button>
 

@@ -8,47 +8,52 @@
         <Image Source="avares://capstone-Progra/Assets/image/fondo-export.png"
                 Stretch="Fill"/>
 
-        <Canvas>
+        <Grid>
 
             <TextBlock Text="¡Has perdido!"
                         FontSize="40"
-                        Foreground="#a74b6eff"
+                        Foreground="#a3385c"
                         FontWeight="Bold"
-                        Canvas.Left="80"
-                        Canvas.Top="120"/>
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,120,0,0"/>
 
             <Image Source="avares://capstone-Progra/Assets/image/my-melody-sanrio.gif"
                     Width="260"
-                    Canvas.Left="105"
-                    Canvas.Top="180"/>
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,180,0,0"/>
 
             <TextBlock Text="PUNTUACIÓN FINAL"
                         FontSize="22"
-                        Foreground="#ff6392ff"
-                        Canvas.Left="120"
-                        Canvas.Top="470"/>
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,470,0,0"/>
 
             <TextBlock x:Name="FinalScoreTextBlock"
                         Text="0"
                         FontSize="42"
-                        Foreground="#ff6392ff"
+                        Foreground="#a3385c"
                         FontWeight="Bold"
-                        Canvas.Left="180"
-                        Canvas.Top="510"/>
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,510,0,0"/>
 
             <!-- Botón Jugar nuevamente -->
-            <Button Width="270"
-                    Height="65"
-                    Canvas.Left="90"
-                    Canvas.Top="610"
+            <Button Width="250"
+                    Height="55"
                     Background="Transparent"
                     BorderThickness="0"
                     Click="PlayAgain_Click"
-                    Cursor="Hand">
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,130">
 
                 <Grid>
 
-                    <Image Source="avares://capstone-Progra/Assets/image/boton1.png"/>
+                    <Image Source="avares://capstone-Progra/Assets/image/boton1.png" Stretch="Fill"/>
 
                     <TextBlock Text="JUGAR DE NUEVO"
                                 HorizontalAlignment="Center"
@@ -61,31 +66,32 @@
             </Button>
 
             <!-- Botón Menú -->
-            <Button Width="230"
-                    Height="45"
-                    Canvas.Left="110"
-                    Canvas.Top="690"
+            <Button Width="250"
+                    Height="55"
                     Background="Transparent"
                     BorderThickness="0"
                     Click="MainMenu_Click"
-                    Cursor="Hand">
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,60">
 
                 <Grid>
 
-                    <Image Source="avares://capstone-Progra/Assets/image/boton2.png"/>
+                    <Image Source="avares://capstone-Progra/Assets/image/boton2.png" Stretch="Fill"/>
 
                     <TextBlock Text="MENÚ PRINCIPAL"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 FontSize="18"
                                 FontWeight="Bold"
-                                Foreground="#C85A84"/>
+                                Foreground="#a3385c"/>
 
                 </Grid>
 
             </Button>
 
-        </Canvas>
+        </Grid>
 
     </Grid>
 

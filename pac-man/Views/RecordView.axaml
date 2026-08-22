@@ -6,43 +6,51 @@
         <Image Source="avares://capstone-Progra/Assets/image/fondo-export.png"
                 Stretch="Fill"/>
 
-        <Canvas>
+        <Grid>
 
             <TextBlock Text="¡RECORD!"
                         FontSize="40"
                         FontWeight="Bold"
-                        Canvas.Left="30"
-                        Canvas.Top="120"/>
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,80,0,0"/>
 
             <Image Source="avares://capstone-Progra/Assets/image/my-melody-sanrio.gif"
                     Width="240"
-                    Canvas.Left="90"
-                    Canvas.Top="180"/>
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,180,0,0"/>
 
             <TextBlock Text="PUNTUACIÓN MÁS ALTA"
                         FontSize="22"
-                        Canvas.Left="90"
-                        Canvas.Top="470"/>
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,470,0,0"/>
 
             <TextBlock Text="3250"
                         FontSize="42"
                         FontWeight="Bold"
-                        Canvas.Left="130"
-                        Canvas.Top="510"/>
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,520,0,0"/>
 
             <!-- Botón Menú -->
-            <Button Width="260"
-                    Height="45"
-                    Canvas.Left="180"
-                    Canvas.Top="610"
+            <Button Width="300"
+                    Height="60"
                     Background="Transparent"
                     BorderThickness="0"
                     Click="Start_Click"
-                    Cursor="Hand">
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,90">
 
                 <Grid>
 
-                    <Image Source="avares://capstone-Progra/Assets/image/boton1.png"/>
+                    <Image Source="avares://capstone-Progra/Assets/image/boton1.png" Stretch="Fill"/>
 
                     <TextBlock Text="MENÚ PRINCIPAL"
                                 HorizontalAlignment="Center"
@@ -55,6 +63,6 @@
 
             </Button>
 
-        </Canvas>
+        </Grid>
     </Grid>
 </UserControl>
