@@ -1,4 +1,4 @@
-# 🎀 My Melody Pac-Man <img src="pac-man/Assets/image/mymelody.gif" alt="Menu" width="100">
+# <img src="pac-man/Assets/image/lazo.gif" alt="Menu" width="70"> My Melody Pac-Man <img src="pac-man/Assets/image/mymelody.gif" alt="Menu" width="100">
 
 My Melody Pac-Man es un juego al estilo arcade inspirado en el clásico Pac-Man, desarrollado como proyecto Capstone para Programación III.
 
@@ -22,30 +22,34 @@ El juego mantiene la mecánica clásica de Pac-Man, incorporando una estética i
 
 # Capturas de pantalla
 ## 🎀 Menú
+
 ![Menu](pac-man/Assets/image/menu.png)
 
 ## 🏆 Score
-![Score](pac-man/Assets/images/score.png)
+
+![Score](pac-man/Assets/image/score.png)
 
 ## 🎮 Game
-![Game](images/game.png)
+
+![Game](pac-man/Assets/image/game.png)
 
 ## 💀 Game Over
-![Game Over](images/game-over.png)
+
+![Game Over](pac-man/Assets/image/gameOver.png)
 
 ## 🛠️ Tecnologías utilizadas
-C#
-.NET
-Avalonia UI
-XAML
-MVVM
-CommunityToolkit.Mvvm
+- C#
+- .NET
+- Avalonia UI
+- XAML
+- MVVM
+- CommunityToolkit.Mvvm
 
 ## Ejecutar el proyecto
 
 - Clonar el repositorio:
 
-- git clone <URL_DEL_REPOSITORIO>
+- git clone [<URL_DEL_REPOSITORIO>](https://gitlab.com/jala-university1/cohort-6/ES.CSPR-231.GA.T2.26.M1/SD/capstone/dominguez.irina)
 
 Ingresar al directorio:
 
@@ -54,6 +58,12 @@ Ingresar al directorio:
 Ejecutar la aplicación:
 
 - dotnet run
+
+## Alumno
+Irina Dominguez
+Proyecto desarrollado como parte del Capstone Project.
+
+<img src="pac-man/Assets/image/my-melody-sanrio.gif" alt="Menu" width="150">
 
 ## Getting started
 
