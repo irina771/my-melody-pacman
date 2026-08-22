@@ -1,6 +1,59 @@
-# Dominguez.Irina
+# 🎀 My Melody Pac-Man <img src="pac-man/Assets/image/mymelody.gif" alt="Menu" width="100">
 
+My Melody Pac-Man es un juego al estilo arcade inspirado en el clásico Pac-Man, desarrollado como proyecto Capstone para Programación III.
 
+En esta versión, My Melody toma el papel del personaje principal y debe recorrer el laberinto recolectando puntos, frutas y evitando a los enemigos representados por Kuromi.
+
+El juego mantiene la mecánica clásica de Pac-Man, incorporando una estética inspirada en los personajes de Sanrio y una interfaz personalizada.
+
+# Características
+- 🎀 My Melody como personaje principal.
+- 🖤 Kuromi como enemigos.
+- 🟣 Recolección de puntos dentro del laberinto.
+- 🍓 Recolección de frutas para obtener puntos adicionales.
+- ❤️ Sistema de vidas.
+- 👻 Enemigos con diferentes comportamientos de movimiento.
+- ⌨️ Movimiento mediante las teclas WASD o las flechas direccionales.
+- 🔊 Música y efectos de sonido.
+- 🔇 Opción para activar o desactivar la música.
+- 🏆 Sistema de puntuación.
+- 💀 Pantalla de Game Over al perder todas las vidas.
+- 🎮 Pantalla de menú principal.
+
+# Capturas de pantalla
+## 🎀 Menú
+![Menu](pac-man/Assets/image/menu.png)
+
+## 🏆 Score
+![Score](pac-man/Assets/images/score.png)
+
+## 🎮 Game
+![Game](images/game.png)
+
+## 💀 Game Over
+![Game Over](images/game-over.png)
+
+## 🛠️ Tecnologías utilizadas
+C#
+.NET
+Avalonia UI
+XAML
+MVVM
+CommunityToolkit.Mvvm
+
+## Ejecutar el proyecto
+
+- Clonar el repositorio:
+
+- git clone <URL_DEL_REPOSITORIO>
+
+Ingresar al directorio:
+
+- cd pac-man
+
+Ejecutar la aplicación:
+
+- dotnet run
 
 ## Getting started
 
