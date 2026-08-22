@@ -1,4 +1,4 @@
-# <img src="pac-man/Assets/image/lazo.gif" alt="Menu" width="70"> My Melody Pac-Man <img src="pac-man/Assets/image/mymelody.gif" alt="My Melody" width="100">
+# <img src="pac-man/Assets/image/lazo.gif" alt="Lazo" width="70"> My Melody Pac-Man <img src="pac-man/Assets/image/myMelody.gif" alt="My Melody" width="100">
 
 My Melody Pac-Man es un juego al estilo arcade inspirado en el clásico Pac-Man, desarrollado como proyecto Capstone para Programación III.
 
@@ -63,7 +63,7 @@ Ejecutar la aplicación:
 Irina Dominguez
 Proyecto desarrollado como parte del Capstone Project.
 
-<img src="pac-man/Assets/image/my-melody-sanrio.gif" alt="Menu" width="150">
+<img src="pac-man/Assets/image/my-melody-sanrio.gif" alt="Menu" width="170">
 
 ## Getting started
 
