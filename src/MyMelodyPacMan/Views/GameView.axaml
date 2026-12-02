@@ -1,0 +1,198 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="using:MyMelodyPacMan.ViewModels"
+            x:Class="MyMelodyPacMan.Views.GameView"
+            x:DataType="vm:GameViewModel">
+
+    <Grid>
+
+        <!-- Fondo -->
+        <Image Source="avares://MyMelodyPacMan/Assets/image/fondo-export.png"
+            Stretch="Fill"/>
+
+        <Grid RowDefinitions="130,*,120">
+
+            <!-- Barra superior -->
+            <Border Grid.Row="0"
+                    Margin="25,30,25,10"
+                    Padding="15,10"
+                    Background="#FFEAF2"
+                    CornerRadius="18"
+                    BorderBrush="#F4B8CD"
+                    BorderThickness="2">
+
+                <Grid ColumnDefinitions="*,Auto,*,Auto,*,Auto,Auto">
+
+                    <!-- PUNTOS -->
+                    <StackPanel Grid.Column="0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock Text="PUNTOS"
+                                FontFamily="Comic Sans MS"
+                                Foreground="#D85D83"
+                                FontWeight="Bold"
+                                FontSize="15"
+                                HorizontalAlignment="Center"/>
+
+                        <Grid Width="130" Height="42" HorizontalAlignment="Center">
+                            <Rectangle Stroke="#F4B8CD"
+                                    StrokeThickness="2"
+                                    StrokeDashArray="4,3"
+                                    RadiusX="10"
+                                    RadiusY="10"
+                                    Fill="#FFF7FA"/>
+                            <TextBlock x:Name="ScoreTextBlock"
+                                    Text="{Binding Score}"
+                                    FontFamily="Comic Sans MS"
+                                    Foreground="#D85D83"
+                                    FontWeight="Bold"
+                                    FontSize="22"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <Rectangle Grid.Column="1"
+                            Width="1.5"
+                            Height="55"
+                            Stroke="#F4B8CD"
+                            StrokeThickness="1.5"
+                            StrokeDashArray="4,3"
+                            VerticalAlignment="Center"
+                            Margin="5,0"/>
+
+                    <!-- VIDAS -->
+                    <StackPanel Grid.Column="2"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock Text="VIDAS"
+                                FontFamily="Comic Sans MS"
+                                Foreground="#D85D83"
+                                FontWeight="Bold"
+                                FontSize="15"
+                                HorizontalAlignment="Center"/>
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6"
+                                    HorizontalAlignment="Center"
+                                    Height="42"
+                                    VerticalAlignment="Center">
+                            <Image x:Name="Life1" Source="avares://MyMelodyPacMan/Assets/image/melody-icono.png"
+                                Width="36" Height="36"/>
+                            <Image x:Name="Life2" Source="avares://MyMelodyPacMan/Assets/image/melody-icono.png"
+                                Width="36" Height="36"/>
+                            <Image x:Name="Life3" Source="avares://MyMelodyPacMan/Assets/image/melody-icono.png"
+                                Width="36" Height="36"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Rectangle Grid.Column="3"
+                            Width="1.5"
+                            Height="55"
+                            Stroke="#F4B8CD"
+                            StrokeThickness="1.5"
+                            StrokeDashArray="4,3"
+                            VerticalAlignment="Center"
+                            Margin="5,0"/>
+
+                    <!-- NIVEL -->
+                    <StackPanel Grid.Column="4"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock Text="NIVEL"
+                                FontFamily="Comic Sans MS"
+                                Foreground="#D85D83"
+                                FontWeight="Bold"
+                                FontSize="15"
+                                HorizontalAlignment="Center"/>
+
+                        <Grid Width="130" Height="42" HorizontalAlignment="Center">
+                            <Rectangle Stroke="#F4B8CD"
+                                    StrokeThickness="2"
+                                    StrokeDashArray="4,3"
+                                    RadiusX="10"
+                                    RadiusY="10"
+                                    Fill="#FFF7FA"/>
+                            <TextBlock x:Name="LevelTextBlock"
+                                    Text="{Binding Level}"
+                                    FontFamily="Comic Sans MS"
+                                    Foreground="#D85D83"
+                                    FontWeight="Bold"
+                                    FontSize="22"   
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Boton sonido -->
+                    <Rectangle Grid.Column="5"
+                            Width="1.5"
+                            Height="55"
+                            Stroke="#F4B8CD"
+                            StrokeThickness="1.5"
+                            StrokeDashArray="4,3"
+                            VerticalAlignment="Center"
+                            Margin="5,0"/>
+
+                    <Button Grid.Column="6"
+                            Command="{Binding ToggleMuteCommand}"
+                            Width="42"
+                            Height="42"
+                            CornerRadius="21"
+                            Background="#FFF7FA"
+                            BorderBrush="#F4B8CD"
+                            BorderThickness="2"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Cursor="Hand"
+                            ToolTip.Tip="Silenciar / Activar Música"
+                            Margin="5,0,0,0">
+                        <Grid>
+                            <Image Source="avares://MyMelodyPacMan/Assets/image/soundOn.png"
+                                    Width="24" Height="24"
+                                    IsVisible="{Binding !IsMuted}"/>
+                            <Image Source="avares://MyMelodyPacMan/Assets/image/soundMute.png"
+                                    Width="24" Height="24"
+                                    IsVisible="{Binding IsMuted}"/>
+                        </Grid>
+                    </Button>
+
+                </Grid>
+
+            </Border>
+
+            <!-- laberinto -->
+            <Border Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    CornerRadius="14"
+                    ClipToBounds="True"
+                    BorderBrush="#F4B8CD"
+                    BorderThickness="3">
+                <Canvas x:Name="GameCanvas"
+                        Width="560"
+                        Height="620"
+                        Background="#1E121E"
+                        Focusable="True"/>
+            </Border>
+
+            <!-- Decoración inferior -->
+            <Grid Grid.Row="2">
+
+                <Image Source="avares://MyMelodyPacMan/Assets/image/myMelody.gif"
+                        Width="120"
+                        HorizontalAlignment="Left"
+                        Margin="20"/>
+
+                <Image Source="avares://MyMelodyPacMan/Assets/image/teclas.png"
+                    Width="300" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="20"/>
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

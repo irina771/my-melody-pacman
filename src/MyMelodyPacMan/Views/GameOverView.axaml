@@ -1,0 +1,98 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            x:Class="MyMelodyPacMan.Views.GameOverView">
+
+    <Grid>
+
+        <Image Source="avares://MyMelodyPacMan/Assets/image/fondo-export.png"
+                Stretch="Fill"/>
+
+        <Grid>
+
+            <TextBlock Text="¡Has perdido!"
+                        FontSize="40"
+                        Foreground="#a3385c"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,120,0,0"/>
+
+            <Image Source="avares://MyMelodyPacMan/Assets/image/my-melody-sanrio.gif"
+                    Width="260"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,180,0,0"/>
+
+            <TextBlock Text="PUNTUACIÓN FINAL"
+                        FontSize="22"
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,470,0,0"/>
+
+            <TextBlock x:Name="FinalScoreTextBlock"
+                        Text="0"
+                        FontSize="42"
+                        Foreground="#a3385c"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,510,0,0"/>
+
+            <!-- Botón Jugar nuevamente -->
+            <Button Width="250"
+                    Height="55"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="PlayAgain_Click"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,130">
+
+                <Grid>
+
+                    <Image Source="avares://MyMelodyPacMan/Assets/image/boton1.png" Stretch="Fill"/>
+
+                    <TextBlock Text="JUGAR DE NUEVO"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="22"
+                                FontWeight="Bold"
+                                Foreground="White"/>
+                </Grid>
+
+            </Button>
+
+            <!-- Botón Menú -->
+            <Button Width="250"
+                    Height="55"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="MainMenu_Click"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,60">
+
+                <Grid>
+
+                    <Image Source="avares://MyMelodyPacMan/Assets/image/boton2.png" Stretch="Fill"/>
+
+                    <TextBlock Text="MENÚ PRINCIPAL"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Foreground="#a3385c"/>
+
+                </Grid>
+
+            </Button>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,100 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MyMelodyPacMan.Views.InstructionsView"
+        Title="Instructions"
+        Width="500"
+        Height="500"
+        CanResize="False"
+        Background="#1E121E"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid>  
+        <!-- Título -->
+        <TextBlock Text="INSTRUCCIONES"
+                    FontFamily="Comic Sans MS"
+                    FontSize="34"
+                    FontWeight="Bold"
+                    Foreground="#FFC8DD"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0, 40, 0, 0"/>
+
+        <!-- Contenedor principal-->
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0, 50, 0, 0"
+                    Spacing="15">
+
+            <TextBlock Text="Se puede usar con las flechas del teclado y AWSD:"
+                        FontFamily="Comic Sans MS"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="#FFC8DD"
+                        HorizontalAlignment="Left"/>
+
+            <Image Source="avares://MyMelodyPacMan/Assets/image/teclas.png"
+                    Width="130"
+                    HorizontalAlignment="Center"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="5">
+                <TextBlock Text="Objetivo: Recolecta todos los puntos"
+                            FontFamily="Comic Sans MS"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="#FFC8DD"
+                            VerticalAlignment="Center"/>
+                <Ellipse Width="12" Height="12" Fill="#FF5C93" VerticalAlignment="Center"/>
+                <TextBlock Text="y"
+                            FontFamily="Comic Sans MS"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="#FFC8DD"
+                            VerticalAlignment="Center"/>
+                <Image Source="avares://MyMelodyPacMan/Assets/image/frutilla.png" Width="20" Height="20"/>
+                <TextBlock Text="para pasar de nivel."
+                            FontFamily="Comic Sans MS"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="#FFC8DD"
+                            VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="5">
+                <TextBlock Text="Cuidado con Kuromi y sus amigos, te quitan vida"  
+                            FontFamily="Comic Sans MS"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="#FFC8DD"
+                            VerticalAlignment="Center"/>
+                <Image Source="avares://MyMelodyPacMan/Assets/image/melody-icono.png" Width="24" Height="24"/>
+                <TextBlock Text="."  
+                            FontFamily="Comic Sans MS"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="#FFC8DD"
+                            VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Button Width="240"
+                    Height="65"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="BackButton_Click"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    Margin="0, 20, 0, 0">
+                <Grid>
+                    <Image Source="avares://MyMelodyPacMan/Assets/image/boton1.png"/>
+                    <TextBlock Text="REGRESAR"
+                            FontFamily="Comic Sans MS"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="20"
+                            FontWeight="Bold"
+                            Foreground="White"/>
+                </Grid>
+            </Button>
+        </StackPanel>
+    </Grid>
+
+</Window>

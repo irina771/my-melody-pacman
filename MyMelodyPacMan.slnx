@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MyMelodyPacMan/MyMelodyPacMan.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MyMelodyPacMan.Tests/MyMelodyPacMan.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,143 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:vm="using:MyMelodyPacMan.ViewModels"
+              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+              mc:Ignorable="d"
+              d:DesignWidth="750"
+              d:DesignHeight="830"
+              x:Class="MyMelodyPacMan.Views.StartView"
+              x:DataType="vm:MainViewModel">
+
+<Grid>
+
+       <!-- Fondo -->
+       <Image Source="avares://MyMelodyPacMan/Assets/image/fondo-export.png"
+              Stretch="Fill"/>
+
+
+       <Canvas Width="450"
+              Height="800">
+
+
+       <!-- Título -->
+       <Image Source="avares://MyMelodyPacMan/Assets/image/title.png"
+              Width="410"
+              Stretch="Uniform"
+              Canvas.Left="20"
+              Canvas.Top="90"/>
+
+
+       <!-- My Melody como imagen -->
+       <Image Source="avares://MyMelodyPacMan/Assets/image/myMelody.gif"
+              Width="340"
+              Canvas.Left="70"
+              Canvas.Top="250"/>
+
+       <Image Source="avares://MyMelodyPacMan/Assets/image/lazo.gif"
+              Width="55"
+              Canvas.Left="45"
+              Canvas.Top="580"/>
+
+
+       <!-- Botón Iniciar Juego -->
+       <Button Width="260"
+              Height="60"
+              Canvas.Left="95"
+              Canvas.Top="570"
+              Background="Transparent"
+              BorderThickness="0"
+              HorizontalContentAlignment="Stretch"
+              VerticalContentAlignment="Stretch"
+              Cursor="Hand"
+              Click="Play_Click">
+
+              <Grid>
+
+              <Image Source="avares://MyMelodyPacMan/Assets/image/boton1.png"
+                     Stretch="Fill"/>
+
+              <TextBlock Text="INICIAR JUEGO"
+                            FontSize="24"
+                            FontFamily="Comic Sans MS"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+              </Grid>
+
+       </Button>
+
+
+       <Image Source="avares://MyMelodyPacMan/Assets/image/lazo.gif"
+              Width="55"
+              Canvas.Left="350"
+              Canvas.Top="580"/>
+
+
+       <!-- Botón Instrucciones -->
+       <Button Width="210"
+              Height="45"
+              Canvas.Left="120"
+              Canvas.Top="650"
+              Background="Transparent"
+              BorderThickness="0"
+              HorizontalContentAlignment="Stretch"
+              VerticalContentAlignment="Stretch"
+              Cursor="Hand"
+              Click="Instructions_Click">
+
+              <Grid>
+
+              <Image Source="avares://MyMelodyPacMan/Assets/image/boton2.png"
+                     Stretch="Fill"/>
+
+              <TextBlock Text="INSTRUCCIONES"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            FontFamily="Comic Sans MS"
+                            Foreground="#B84F74"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+              </Grid>
+
+       </Button>
+
+
+       <!-- Botón Récords -->
+       <Button Width="210"
+              Height="45"
+              Canvas.Left="120"
+              Canvas.Top="710"
+              Background="Transparent"
+              BorderThickness="0"
+              HorizontalContentAlignment="Stretch"
+              VerticalContentAlignment="Stretch"
+              Cursor="Hand"
+              Click="Records_Click">
+
+              <Grid>
+
+              <Image Source="avares://MyMelodyPacMan/Assets/image/boton2.png"
+                     Stretch="Fill"/>
+
+              <TextBlock Text="RÉCORDS"
+                            FontSize="18"
+                            FontFamily="Comic Sans MS"
+                            FontWeight="Bold"
+                            Foreground="#B84F74"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+              </Grid>
+
+       </Button>
+
+
+       </Canvas>
+
+</Grid>
+
+</UserControl>

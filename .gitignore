@@ -1,6 +1,24 @@
+# .NET build results
 bin/
 obj/
+artifacts/
+
+# IDE
 .vs/
+.vscode/
 .idea/
 *.user
 *.suo
+*.userprefs
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Test output
+TestResults/
+*.trx
+coverage*.xml
+
+# Local publish output
+publish/

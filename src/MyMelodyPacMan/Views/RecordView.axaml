@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            x:Class="MyMelodyPacMan.Views.RecordView">
+
+    <Grid>
+        <Image Source="avares://MyMelodyPacMan/Assets/image/fondo-export.png"
+                Stretch="Fill"/>
+
+        <Grid>
+
+            <TextBlock Text="¡RECORD!"
+                        FontFamily="Comic Sans MS"
+                        FontSize="40"
+                        FontWeight="Bold"
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,40,0,0"/>
+
+            <Image Source="avares://MyMelodyPacMan/Assets/image/my-melody-sanrio.gif"
+                    Width="160"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,100,0,0"/>
+
+            <TextBlock Text="PUNTUACIÓN MÁS ALTA"
+                        FontFamily="Comic Sans MS"
+                        FontSize="20"
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,290,0,0"/>
+
+            <TextBlock x:Name="HighScoreText"
+                        Text="0"
+                        FontFamily="Comic Sans MS"
+                        FontSize="42"
+                        FontWeight="Bold"
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,325,0,0"/>
+
+            <!-- Mejores partidas guardadas -->
+            <Border Width="360"
+                    Height="150"
+                    Background="#CCFFF7FA"
+                    BorderBrush="#F4B8CD"
+                    BorderThickness="2"
+                    CornerRadius="16"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,400,0,0">
+
+                <ItemsControl x:Name="ScoresList"
+                              Margin="20,12"
+                              FontFamily="Comic Sans MS"
+                              FontSize="16"
+                              Foreground="#a3385c">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <TextBlock x:Name="EmptyScoresText"
+                        Text="Todavía no hay partidas guardadas"
+                        FontFamily="Comic Sans MS"
+                        FontSize="15"
+                        Foreground="#a3385c"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,460,0,0"
+                        IsVisible="False"/>
+
+            <!-- Botón Menú -->
+            <Button Width="300"
+                    Height="60"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="Start_Click"
+                    Cursor="Hand"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,0,60">
+
+                <Grid>
+
+                    <Image Source="avares://MyMelodyPacMan/Assets/image/boton1.png" Stretch="Fill"/>
+
+                    <TextBlock Text="MENÚ PRINCIPAL"
+                                FontFamily="Comic Sans MS"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="22"
+                                FontWeight="Bold"
+                                Foreground="White"/>
+
+                </Grid>
+
+            </Button>
+
+        </Grid>
+    </Grid>
+</UserControl>
