@@ -68,18 +68,48 @@ public class GameEngineTests
     }
 
     [Fact]
-    public void Update_ComerElUltimoItem_SubeDeNivelYRecargaElMapa()
+    public void Update_ComerElUltimoItem_MarcaNivelCompletadoYStartNextLevelRecarga()
     {
         var engine = new GameEngine();
         engine.LoadMap("WP.");
+        int levelPoints = -1;
+        engine.OnLevelCompleted += points => levelPoints = points;
 
         engine.RequestDirection(1, 0);
         engine.Update();
 
+        // La partida se pausa en la pantalla de nivel completado
+        Assert.True(engine.IsLevelComplete);
+        Assert.Equal(1, engine.Level);
+        Assert.Equal(10, engine.Score);
+        Assert.Equal(10, levelPoints);
+        Assert.Equal(10, engine.LevelPoints);
+
+        engine.StartNextLevel();
+
+        // Sube de nivel y recarga el mapa completo para el nuevo nivel
+        Assert.False(engine.IsLevelComplete);
         Assert.Equal(2, engine.Level);
         Assert.Equal(10, engine.Score);
-        // El mapa se recarga completo para el nuevo nivel
         Assert.Equal(1, engine.RemainingItems);
+    }
+
+    [Fact]
+    public void Update_MientrasEstaNivelCompletado_NoAvanza()
+    {
+        var engine = new GameEngine();
+        engine.LoadMap("WP.");
+        engine.RequestDirection(1, 0);
+        engine.Update(); // completa el nivel
+
+        int scoreBefore = engine.Score;
+        int pacXBefore = engine.PacManX;
+
+        engine.Update(); // no debe hacer nada mientras se muestra la pantalla
+
+        Assert.Equal(scoreBefore, engine.Score);
+        Assert.Equal(pacXBefore, engine.PacManX);
+        Assert.True(engine.IsLevelComplete);
     }
 
     [Fact]

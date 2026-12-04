@@ -21,7 +21,7 @@ escapa de las Kuromi, que se mueven con comportamientos distintos.
 - 👻 Comer fantasmas asustados otorga 200, 400, 800 y 1600 puntos.
 - ❤️ Sistema de 3 vidas y pantalla de Game Over.
 - 🏆 Puntuaciones máximas guardadas en disco y visibles en la pantalla de récords.
-- ⬆️ Niveles progresivos: al limpiar el laberinto se sube de nivel y el ritmo aumenta.
+- ⬆️ Niveles progresivos: al limpiar el laberinto aparece una **pantalla de nivel completado** con los puntos recolectados y se sube de nivel con el ritmo más rápido.
 - ⌨️ Controles con WASD o flechas.
 - 🔊 Música de fondo, efecto al comer y opción de silenciar.
 
@@ -73,6 +73,12 @@ subida de nivel y reinicio del mapa) y el guardado de puntuaciones.
 | --- | --- |
 | Mover | Flechas o W A S D |
 | Silenciar música | Botón de sonido en la barra superior |
+
+## Créditos y licencias
+
+- Código y documentación original: **[MIT](LICENSE)**.
+- Assets (personajes **Sanrio**, imágenes, audio, iconos): ver **[CREDITS.md](CREDITS.md)**.
+  El icono de aplicación es `src/MyMelodyPacMan/Assets/image/melody-icono.ico`, derivado de `melody-icono.png`.
 
 ## Créditos
 

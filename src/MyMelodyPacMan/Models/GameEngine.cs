@@ -49,6 +49,15 @@ public class GameEngine
     /// <summary>Items (puntos, frutas y cupcakes) que quedan en el laberinto.</summary>
     public int RemainingItems { get; private set; } = 0;
 
+    /// <summary>True cuando se limpió el mapa y se muestra la pantalla de nivel completado.</summary>
+    public bool IsLevelComplete { get; private set; } = false;
+
+    /// <summary>Puntaje al empezar el nivel actual.</summary>
+    public int LevelStartScore { get; private set; } = 0;
+
+    /// <summary>Puntos recolectados en el nivel actual.</summary>
+    public int LevelPoints => Score - LevelStartScore;
+
     private string _mapContent = string.Empty;
 
     public List<Ghost> Ghosts { get; set; } = new();
@@ -59,6 +68,8 @@ public class GameEngine
     public event Action? OnLivesChanged;
     public event Action? OnGameOver;
     public event Action? OnLevelChanged;
+    /// <summary>Se dispara al limpiar el mapa; el argumento son los puntos recolectados en el nivel.</summary>
+    public event Action<int>? OnLevelCompleted;
     public event Action<TileType>? EatItem;
 
     public GameEngine()
@@ -78,6 +89,7 @@ public class GameEngine
     public void LoadMap(string mapContent)
     {
         _mapContent = mapContent;
+        IsLevelComplete = false;
 
         // Se limpia la rejilla para que al reiniciar un nivel no queden restos del anterior
         Grid = new TileType[Rows, Cols];
@@ -156,7 +168,7 @@ public class GameEngine
 
     public void Update()
     {
-        if (IsGameOver) return;
+        if (IsGameOver || IsLevelComplete) return;
 
         if (FrightenedTimer > 0)
         {
@@ -235,7 +247,8 @@ public class GameEngine
                 RemainingItems--;
                 if (RemainingItems <= 0)
                 {
-                    AdvanceLevel();
+                    IsLevelComplete = true;
+                    OnLevelCompleted?.Invoke(LevelPoints);
                     return;
                 }
             }
@@ -246,12 +259,16 @@ public class GameEngine
     }
 
     /// <summary>
-    /// Sube de nivel cuando se recogen todos los items: recarga el mapa,
-    /// mantiene el puntaje y las vidas y reinicia las posiciones.
+    /// Sube de nivel tras mostrar la pantalla de nivel completado: recarga el mapa,
+    /// mantiene el puntaje y las vidas, reinicia las posiciones y actualiza la base del puntaje.
     /// </summary>
-    private void AdvanceLevel()
+    public void StartNextLevel()
     {
+        if (!IsLevelComplete) return;
+
         Level++;
+        LevelStartScore = Score;
+        IsLevelComplete = false;
         FrightenedTimer = 0;
         GhostsEatenCount = 0;
         DirX = 0;

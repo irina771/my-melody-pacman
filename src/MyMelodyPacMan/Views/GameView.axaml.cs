@@ -55,6 +55,7 @@ public partial class GameView : UserControl
         _engine.OnLivesChanged += UpdateLivesUI;
         _engine.OnGameOver += HandleGameOver;
         _engine.OnLevelChanged += HandleLevelChanged;
+        _engine.OnLevelCompleted += HandleLevelCompleted;
 
         _timer.Interval = TimeSpan.FromMilliseconds(130);
         _timer.Tick += GameLoopTick;
@@ -140,6 +141,27 @@ public partial class GameView : UserControl
         _timer.Interval = TimeSpan.FromMilliseconds(milliseconds);
 
         RenderMap();
+    }
+
+    private void HandleLevelCompleted(int levelPoints)
+    {
+        _timer.Stop();
+
+        LevelCompletedNumberText.Text = _engine.Level.ToString();
+        LevelPointsText.Text = levelPoints.ToString();
+
+        LevelCompleteOverlay.IsVisible = true;
+        ContinueButton.Focus();
+    }
+
+    private void Continue_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        LevelCompleteOverlay.IsVisible = false;
+
+        _engine.StartNextLevel();
+
+        _timer.Start();
+        GameCanvas.Focus();
     }
 
     private void OnKeyDown(object? sender, KeyEventArgs e)
